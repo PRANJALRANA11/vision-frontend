@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "check": "npm run lint && npm run typecheck && npm run build"
+    "test:visual": "node scripts/visual-regression.mjs",
+    "test:visual:update": "node scripts/visual-regression.mjs --update",
+    "check": "npm run lint && npm run typecheck && npm run test:visual && npm run build"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",

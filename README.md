@@ -28,5 +28,16 @@ For faster iteration, use the individual checks:
 ```bash
 npm run lint
 npm run typecheck
+npm run test:visual
 npm run build
+```
+
+## Visual Regression Baseline
+
+The visual regression check snapshots the global CSS tokens and Tailwind class
+surfaces that define the landing and dashboard routes. When an intentional CSS
+or UI styling change is made, review the app locally and refresh the baseline:
+
+```bash
+npm run test:visual:update
 ```
