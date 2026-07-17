@@ -17,6 +17,14 @@ Open [http://localhost:3000](http://localhost:3000) to view the app.
 
 Global CSS, Tailwind imports, theme tokens, and base styles live in `app/globals.css`. Component styles are primarily Tailwind utility classes in the relevant React components.
 
+## CSS Update Requirements
+
+- Keep global Tailwind imports, shared design tokens, dark-mode tokens, and base element styles in `app/globals.css`.
+- Add page- or component-specific styling as Tailwind utilities in the owning `.tsx` file unless the style must be reused across routes.
+- When changing theme colors, spacing, radii, or semantic tokens, update both `:root` and `.dark` values in `app/globals.css` so light and dark variants remain defined.
+- Preserve the existing import order in `app/globals.css`: Tailwind first, animation utilities second, third-party package CSS after that.
+- Verify CSS changes with `npm run check` before review.
+
 Before opening a pull request for CSS changes, run:
 
 ```bash
