@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 type StreamMessage = {
   type: "ai" | "user";
@@ -17,6 +18,11 @@ type StreamEvent =
       type: "ai" | "user";
       data: string;
     };
+
+const panelClassName =
+  "overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm";
+const dashboardPanelHeight =
+  "lg:h-[calc(100vh-3rem)] lg:max-h-[50rem] lg:min-h-[36rem]";
 
 export default function StreamWithTranscripts() {
   const [messages, setMessages] = useState<StreamMessage[]>([]);
@@ -63,11 +69,14 @@ export default function StreamWithTranscripts() {
   }, [messages]);
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
-      <div className="max-w-8xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <main className="min-h-screen bg-muted px-4 py-4 text-foreground sm:px-6 lg:px-8">
+      <div className="mx-auto grid max-w-[88rem] grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Streamed Video Feed */}
-        <div className="lg:col-span-2 bg-white rounded-2xl shadow-md overflow-hidden">
-          <div className="w-full h-[800px] bg-black flex items-center justify-center">
+        <section
+          aria-label="Live video stream"
+          className={cn(panelClassName, dashboardPanelHeight, "lg:col-span-2")}
+        >
+          <div className="flex aspect-video min-h-[22rem] w-full items-center justify-center bg-black lg:h-full lg:min-h-0">
             {frameSrc ? (
               // eslint-disable-next-line @next/next/no-img-element -- Native img is intentional for rapidly updated data URL frames.
               <img
@@ -76,20 +85,34 @@ export default function StreamWithTranscripts() {
                 className="w-full h-full object-cover"
               />
             ) : (
-              <p className="text-white text-xl">Waiting for video stream...</p>
+              <p className="px-6 text-center text-lg font-medium text-white sm:text-xl">
+                Waiting for video stream...
+              </p>
             )}
           </div>
-        </div>
+        </section>
 
         {/* Transcript Panel */}
-        <div className="bg-white rounded-2xl shadow-md p-4 flex flex-col h-[800px]">
-          <h2 className="text-xl font-semibold mb-4 border-b pb-2">
+        <aside
+          aria-label="Live transcript"
+          className={cn(
+            panelClassName,
+            dashboardPanelHeight,
+            "flex max-h-[32rem] flex-col p-4 lg:max-h-[50rem]",
+          )}
+        >
+          <h2 className="mb-4 border-b pb-2 text-xl font-semibold">
             Live Transcript
           </h2>
           <div
-            className="flex-1 overflow-y-auto pr-2 space-y-4"
+            className="flex-1 space-y-4 overflow-y-auto pr-2"
             ref={scrollRef}
           >
+            {messages.length === 0 && (
+              <p className="rounded-lg border border-dashed bg-muted/50 px-4 py-6 text-center text-sm text-muted-foreground">
+                Waiting for transcript...
+              </p>
+            )}
             <AnimatePresence>
               {messages.map((item, index) => (
                 <motion.div
@@ -98,22 +121,24 @@ export default function StreamWithTranscripts() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3 }}
-                  className={`flex items-start gap-3 ${
-                    item.type === "user" ? "justify-end" : "justify-start"
-                  }`}
+                  className={cn(
+                    "flex items-start gap-3",
+                    item.type === "user" ? "justify-end" : "justify-start",
+                  )}
                 >
                   {item.type === "ai" && (
                     <Avatar label="AI" className="bg-blue-600 text-white" />
                   )}
                   <div
-                    className={`p-3 rounded-xl shadow-sm max-w-[80%] ${
+                    className={cn(
+                      "max-w-[80%] rounded-lg p-3 shadow-sm",
                       item.type === "ai"
                         ? "bg-blue-100 text-blue-900"
-                        : "bg-green-100 text-green-900"
-                    }`}
+                        : "bg-green-100 text-green-900",
+                    )}
                   >
                     <p className="text-sm">{item.text}</p>
-                    <p className="text-[10px] text-gray-500 text-right mt-1">
+                    <p className="mt-1 text-right text-[10px] text-muted-foreground">
                       {item.time}
                     </p>
                   </div>
@@ -124,9 +149,9 @@ export default function StreamWithTranscripts() {
               ))}
             </AnimatePresence>
           </div>
-        </div>
+        </aside>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -140,7 +165,10 @@ function Avatar({
   return (
     <div
       aria-label={`${label} avatar`}
-      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${className}`}
+      className={cn(
+        "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
+        className,
+      )}
       role="img"
     >
       {label}
