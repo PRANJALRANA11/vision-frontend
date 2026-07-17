@@ -1,6 +1,5 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 
 type StreamMessage = {
   type: "ai" | "user";
@@ -90,39 +89,33 @@ export default function StreamWithTranscripts() {
             className="flex-1 overflow-y-auto pr-2 space-y-4"
             ref={scrollRef}
           >
-            <AnimatePresence>
-              {messages.map((item, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className={`flex items-start gap-3 ${
-                    item.type === "user" ? "justify-end" : "justify-start"
+            {messages.map((item, index) => (
+              <div
+                key={index}
+                className={`animate-transcript-enter flex items-start gap-3 ${
+                  item.type === "user" ? "justify-end" : "justify-start"
+                }`}
+              >
+                {item.type === "ai" && (
+                  <Avatar label="AI" className="bg-blue-600 text-white" />
+                )}
+                <div
+                  className={`p-3 rounded-xl shadow-sm max-w-[80%] ${
+                    item.type === "ai"
+                      ? "bg-blue-100 text-blue-900"
+                      : "bg-green-100 text-green-900"
                   }`}
                 >
-                  {item.type === "ai" && (
-                    <Avatar label="AI" className="bg-blue-600 text-white" />
-                  )}
-                  <div
-                    className={`p-3 rounded-xl shadow-sm max-w-[80%] ${
-                      item.type === "ai"
-                        ? "bg-blue-100 text-blue-900"
-                        : "bg-green-100 text-green-900"
-                    }`}
-                  >
-                    <p className="text-sm">{item.text}</p>
-                    <p className="text-[10px] text-gray-500 text-right mt-1">
-                      {item.time}
-                    </p>
-                  </div>
-                  {item.type === "user" && (
-                    <Avatar label="You" className="bg-green-600 text-white" />
-                  )}
-                </motion.div>
-              ))}
-            </AnimatePresence>
+                  <p className="text-sm">{item.text}</p>
+                  <p className="text-[10px] text-gray-500 text-right mt-1">
+                    {item.time}
+                  </p>
+                </div>
+                {item.type === "user" && (
+                  <Avatar label="You" className="bg-green-600 text-white" />
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </div>
