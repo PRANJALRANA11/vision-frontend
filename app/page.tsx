@@ -1,10 +1,46 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Zap, Eye, Brain } from "lucide-react";
+import {
+  ArrowRight,
+  Brain,
+  Eye,
+  MessageSquareText,
+  Navigation,
+  ShieldCheck,
+  Zap,
+} from "lucide-react";
+
+const addedCapabilities = [
+  {
+    title: "Scene summaries",
+    description:
+      "Turns the live camera feed into concise context about people, objects, text, and obstacles.",
+    icon: Eye,
+  },
+  {
+    title: "Guided next steps",
+    description:
+      "Surfaces navigation prompts and task cues when the assistant detects a useful action.",
+    icon: Navigation,
+  },
+  {
+    title: "Private transcript",
+    description:
+      "Keeps user and AI exchanges visible in one timeline for review during a live session.",
+    icon: MessageSquareText,
+  },
+  {
+    title: "Consent controls",
+    description:
+      "Defines privacy-first capture boundaries before vision data is streamed or retained.",
+    icon: ShieldCheck,
+  },
+];
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-black text-white overflow-hidden">
+    <div className="relative min-h-screen bg-black text-white overflow-hidden">
       {/* Animated background */}
       <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-blue-900/20 to-cyan-900/20"></div>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(120,119,198,0.1),transparent_50%)]"></div>
@@ -73,18 +109,22 @@ export default function LandingPage() {
               {/* CTA */}
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button
+                  asChild
                   size="lg"
                   className="group bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600 text-white px-8 py-4 text-lg font-semibold rounded-xl shadow-2xl hover:shadow-cyan-500/25 transform hover:scale-105 transition-all duration-300"
                 >
-                  Get Started
-                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                  <Link href="/dash">
+                    Get Started
+                    <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                  </Link>
                 </Button>
                 <Button
+                  asChild
                   variant="outline"
                   size="lg"
                   className="border-white/20 text-white hover:bg-white/10 px-8 py-4 text-lg rounded-xl backdrop-blur-sm bg-transparent"
                 >
-                  Watch Demo
+                  <Link href="/test.mp4">Watch Demo</Link>
                 </Button>
               </div>
             </div>
@@ -134,6 +174,51 @@ export default function LandingPage() {
                   <div className="text-xs text-gray-400">Active</div>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative z-10 px-6 pb-24">
+        <div className="mx-auto max-w-7xl border-t border-white/10 pt-16">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+            <div className="space-y-4">
+              <div className="inline-flex items-center space-x-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2">
+                <Brain className="h-4 w-4 text-cyan-300" />
+                <span className="text-sm font-medium text-cyan-100">
+                  Added capability
+                </span>
+              </div>
+              <h2 className="text-4xl font-bold leading-tight text-white lg:text-5xl">
+                Context Layer
+              </h2>
+              <p className="max-w-xl text-lg leading-8 text-gray-300">
+                Vision AI now defines the missing &quot;something&quot; as an ambient
+                context layer: the product capability that interprets the live
+                feed, pairs it with transcript history, and presents the next
+                useful signal to the wearer.
+              </p>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              {addedCapabilities.map((capability) => {
+                const Icon = capability.icon;
+
+                return (
+                  <div
+                    className="rounded-lg border border-white/10 bg-white/5 p-5 backdrop-blur-sm"
+                    key={capability.title}
+                  >
+                    <Icon className="mb-4 h-6 w-6 text-cyan-300" />
+                    <h3 className="mb-2 text-lg font-semibold text-white">
+                      {capability.title}
+                    </h3>
+                    <p className="text-sm leading-6 text-gray-400">
+                      {capability.description}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
