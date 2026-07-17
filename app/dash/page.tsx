@@ -2,19 +2,34 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
+type StreamMessage = {
+  type: "ai" | "user";
+  text: string;
+  time: string;
+};
+
+type StreamEvent =
+  | {
+      type: "frame";
+      data: string;
+    }
+  | {
+      type: "ai" | "user";
+      data: string;
+    };
+
 export default function StreamWithTranscripts() {
-  const [messages, setMessages] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [frameSrc, setFrameSrc] = useState(null);
-  const scrollRef = useRef(null);
-  const ws = useRef(null);
+  const [messages, setMessages] = useState<StreamMessage[]>([]);
+  const [frameSrc, setFrameSrc] = useState<string | null>(null);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const ws = useRef<WebSocket | null>(null);
 
   useEffect(() => {
     ws.current = new WebSocket("ws://localhost:8000/ws/stream");
 
     ws.current.onmessage = (event) => {
       try {
-        const msg = JSON.parse(event.data);
+        const msg = JSON.parse(event.data) as StreamEvent;
         console.log("Received:", msg);
         if (msg.type === "frame") {
           setFrameSrc(`data:image/jpeg;base64,${msg.data}`);
@@ -47,11 +62,6 @@ export default function StreamWithTranscripts() {
     }
   }, [messages]);
 
-  const getAvatar = (type) =>
-    type === "ai"
-      ? "https://i.ibb.co/ZmFHZ1Z/ai-avatar.png"
-      : "https://i.ibb.co/SxXz2qX/user-avatar.png";
-
   return (
     <div className="min-h-screen bg-gray-100 p-6">
       <div className="max-w-8xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -59,6 +69,7 @@ export default function StreamWithTranscripts() {
         <div className="lg:col-span-2 bg-white rounded-2xl shadow-md overflow-hidden">
           <div className="w-full h-[800px] bg-black flex items-center justify-center">
             {frameSrc ? (
+              // eslint-disable-next-line @next/next/no-img-element -- Native img is intentional for rapidly updated data URL frames.
               <img
                 src={frameSrc}
                 alt="Live stream"
@@ -92,11 +103,7 @@ export default function StreamWithTranscripts() {
                   }`}
                 >
                   {item.type === "ai" && (
-                    <img
-                      src={getAvatar(item.type)}
-                      alt="AI Avatar"
-                      className="w-8 h-8 rounded-full"
-                    />
+                    <Avatar label="AI" className="bg-blue-600 text-white" />
                   )}
                   <div
                     className={`p-3 rounded-xl shadow-sm max-w-[80%] ${
@@ -111,36 +118,32 @@ export default function StreamWithTranscripts() {
                     </p>
                   </div>
                   {item.type === "user" && (
-                    <img
-                      src={getAvatar(item.type)}
-                      alt="User Avatar"
-                      className="w-8 h-8 rounded-full"
-                    />
+                    <Avatar label="You" className="bg-green-600 text-white" />
                   )}
                 </motion.div>
               ))}
-              {loading && (
-                <motion.div
-                  className="flex items-center gap-3 text-sm text-gray-500"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                >
-                  <img
-                    src={getAvatar("ai")}
-                    alt="AI Avatar"
-                    className="w-8 h-8 rounded-full"
-                  />
-                  <div className="flex items-center space-x-1 bg-blue-100 rounded-full px-4 py-2">
-                    <span className="animate-bounce delay-0">.</span>
-                    <span className="animate-bounce delay-200">.</span>
-                    <span className="animate-bounce delay-400">.</span>
-                  </div>
-                </motion.div>
-              )}
             </AnimatePresence>
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function Avatar({
+  label,
+  className,
+}: {
+  label: string;
+  className: string;
+}) {
+  return (
+    <div
+      aria-label={`${label} avatar`}
+      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${className}`}
+      role="img"
+    >
+      {label}
     </div>
   );
 }
