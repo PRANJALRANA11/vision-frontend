@@ -1,6 +1,9 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 type StreamMessage = {
   type: "ai" | "user";
@@ -63,31 +66,35 @@ export default function StreamWithTranscripts() {
   }, [messages]);
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
-      <div className="max-w-8xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div className="min-h-screen bg-muted p-6">
+      <div className="mx-auto grid max-w-[96rem] grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Streamed Video Feed */}
-        <div className="lg:col-span-2 bg-white rounded-2xl shadow-md overflow-hidden">
-          <div className="w-full h-[800px] bg-black flex items-center justify-center">
-            {frameSrc ? (
-              // eslint-disable-next-line @next/next/no-img-element -- Native img is intentional for rapidly updated data URL frames.
-              <img
-                src={frameSrc}
-                alt="Live stream"
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <p className="text-white text-xl">Waiting for video stream...</p>
-            )}
-          </div>
-        </div>
+        <Card className="overflow-hidden p-0 shadow-md lg:col-span-2">
+          <CardContent className="p-0">
+            <div className="flex h-[800px] w-full items-center justify-center bg-black">
+              {frameSrc ? (
+                // eslint-disable-next-line @next/next/no-img-element -- Native img is intentional for rapidly updated data URL frames.
+                <img
+                  src={frameSrc}
+                  alt="Live stream"
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <p className="text-xl text-white">
+                  Waiting for video stream...
+                </p>
+              )}
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Transcript Panel */}
-        <div className="bg-white rounded-2xl shadow-md p-4 flex flex-col h-[800px]">
-          <h2 className="text-xl font-semibold mb-4 border-b pb-2">
-            Live Transcript
-          </h2>
+        <Card className="flex h-[800px] gap-0 p-0 shadow-md">
+          <CardHeader className="border-b px-4 py-4">
+            <CardTitle className="text-xl">Live Transcript</CardTitle>
+          </CardHeader>
           <div
-            className="flex-1 overflow-y-auto pr-2 space-y-4"
+            className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4 pr-2"
             ref={scrollRef}
           >
             <AnimatePresence>
@@ -98,15 +105,19 @@ export default function StreamWithTranscripts() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3 }}
-                  className={`flex items-start gap-3 ${
-                    item.type === "user" ? "justify-end" : "justify-start"
-                  }`}
+                  className={cn(
+                    "flex items-start gap-3",
+                    item.type === "user" ? "justify-end" : "justify-start",
+                  )}
                 >
                   {item.type === "ai" && (
-                    <Avatar label="AI" className="bg-blue-600 text-white" />
+                    <TranscriptAvatar
+                      label="AI"
+                      className="bg-blue-600 text-white"
+                    />
                   )}
                   <div
-                    className={`p-3 rounded-xl shadow-sm max-w-[80%] ${
+                    className={`max-w-[80%] rounded-xl p-3 shadow-sm ${
                       item.type === "ai"
                         ? "bg-blue-100 text-blue-900"
                         : "bg-green-100 text-green-900"
@@ -118,19 +129,22 @@ export default function StreamWithTranscripts() {
                     </p>
                   </div>
                   {item.type === "user" && (
-                    <Avatar label="You" className="bg-green-600 text-white" />
+                    <TranscriptAvatar
+                      label="You"
+                      className="bg-green-600 text-white"
+                    />
                   )}
                 </motion.div>
               ))}
             </AnimatePresence>
           </div>
-        </div>
+        </Card>
       </div>
     </div>
   );
 }
 
-function Avatar({
+function TranscriptAvatar({
   label,
   className,
 }: {
@@ -138,12 +152,8 @@ function Avatar({
   className: string;
 }) {
   return (
-    <div
-      aria-label={`${label} avatar`}
-      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${className}`}
-      role="img"
-    >
-      {label}
-    </div>
+    <Avatar aria-label={`${label} avatar`} role="img">
+      <AvatarFallback className={className}>{label}</AvatarFallback>
+    </Avatar>
   );
 }

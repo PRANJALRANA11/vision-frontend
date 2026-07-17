@@ -1,6 +1,32 @@
 import Image from "next/image";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Zap, Eye, Brain } from "lucide-react";
+
+const features = [
+  {
+    icon: <Brain className="mb-2 size-6 text-cyan-400" />,
+    title: "AI Brain",
+    description: "Real-time processing",
+  },
+  {
+    icon: <Eye className="mb-2 size-6 text-purple-400" />,
+    title: "360° Vision",
+    description: "Spatial awareness",
+  },
+  {
+    icon: <Zap className="mb-2 size-6 text-pink-400" />,
+    title: "Instant",
+    description: "Zero latency",
+  },
+];
+
+const stats = [
+  { value: "99.9%", label: "Accuracy", className: "text-cyan-400" },
+  { value: "<1ms", label: "Latency", className: "text-purple-400" },
+  { value: "24/7", label: "Active", className: "text-pink-400" },
+];
 
 export default function LandingPage() {
   return (
@@ -31,12 +57,13 @@ export default function LandingPage() {
             {/* Left Side - Text Content */}
             <div className="space-y-8">
               <div className="space-y-6">
-                <div className="inline-flex items-center space-x-2 bg-white/5 backdrop-blur-sm border border-white/10 rounded-full px-4 py-2">
-                  <Zap className="w-4 h-4 text-cyan-400" />
-                  <span className="text-sm text-gray-300">
-                    Next-Gen Wearable Tech
-                  </span>
-                </div>
+                <Badge
+                  variant="outline"
+                  className="gap-2 rounded-full border-white/10 bg-white/5 px-4 py-2 text-sm font-normal text-gray-300 backdrop-blur-sm"
+                >
+                  <Zap className="size-4 text-cyan-400" />
+                  Next-Gen Wearable Tech
+                </Badge>
 
                 <h2 className="text-6xl lg:text-7xl font-black leading-tight">
                   <span className="block text-white">Augment</span>
@@ -53,21 +80,22 @@ export default function LandingPage() {
 
               {/* Features */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4">
-                  <Brain className="w-6 h-6 text-cyan-400 mb-2" />
-                  <h3 className="font-semibold text-white mb-1">AI Brain</h3>
-                  <p className="text-xs text-gray-400">Real-time processing</p>
-                </div>
-                <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4">
-                  <Eye className="w-6 h-6 text-purple-400 mb-2" />
-                  <h3 className="font-semibold text-white mb-1">360° Vision</h3>
-                  <p className="text-xs text-gray-400">Spatial awareness</p>
-                </div>
-                <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4">
-                  <Zap className="w-6 h-6 text-pink-400 mb-2" />
-                  <h3 className="font-semibold text-white mb-1">Instant</h3>
-                  <p className="text-xs text-gray-400">Zero latency</p>
-                </div>
+                {features.map((feature) => (
+                  <Card
+                    key={feature.title}
+                    className="border-white/10 bg-white/5 py-0 text-white shadow-none backdrop-blur-sm"
+                  >
+                    <CardContent className="p-4">
+                      {feature.icon}
+                      <h3 className="mb-1 font-semibold text-white">
+                        {feature.title}
+                      </h3>
+                      <p className="text-xs text-gray-400">
+                        {feature.description}
+                      </p>
+                    </CardContent>
+                  </Card>
+                ))}
               </div>
 
               {/* CTA */}
@@ -96,43 +124,42 @@ export default function LandingPage() {
               <div className="absolute -inset-4 bg-gradient-to-r from-cyan-400/30 to-purple-400/30 rounded-2xl blur-2xl"></div>
 
               {/* Device container */}
-              <div className="relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-2xl p-8 border border-white/20 shadow-2xl">
-                <div className="relative">
-                  <Image
-                    src="/image.png"
-                    alt="Vision AI wearable device"
-                    width={500}
-                    height={400}
-                    className="rounded-xl shadow-2xl w-full h-auto"
-                    priority
-                  />
+              <Card className="relative border-white/20 bg-gradient-to-br from-white/10 to-white/5 p-0 shadow-2xl backdrop-blur-xl">
+                <CardContent className="p-8">
+                  <div className="relative">
+                    <Image
+                      src="/image.png"
+                      alt="Vision AI wearable device"
+                      width={500}
+                      height={400}
+                      className="h-auto w-full rounded-xl shadow-2xl"
+                      priority
+                    />
 
-                  {/* Floating elements */}
-                  <div className="absolute -top-4 -right-4 bg-gradient-to-r from-cyan-400 to-purple-400 rounded-full p-3 shadow-lg animate-bounce">
-                    <Eye className="w-6 h-6 text-black" />
+                    {/* Floating elements */}
+                    <div className="absolute -top-4 -right-4 animate-bounce rounded-full bg-gradient-to-r from-cyan-400 to-purple-400 p-3 shadow-lg">
+                      <Eye className="size-6 text-black" />
+                    </div>
+                    <div className="absolute -bottom-4 -left-4 animate-pulse rounded-full bg-gradient-to-r from-purple-400 to-pink-400 p-3 shadow-lg">
+                      <Brain className="size-6 text-black" />
+                    </div>
                   </div>
-                  <div className="absolute -bottom-4 -left-4 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full p-3 shadow-lg animate-pulse">
-                    <Brain className="w-6 h-6 text-black" />
-                  </div>
-                </div>
-              </div>
+                </CardContent>
+              </Card>
 
               {/* Stats */}
               <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-8">
-                <div className="text-center bg-black/50 backdrop-blur-sm rounded-lg px-4 py-2 border border-white/10">
-                  <div className="text-2xl font-bold text-cyan-400">99.9%</div>
-                  <div className="text-xs text-gray-400">Accuracy</div>
-                </div>
-                <div className="text-center bg-black/50 backdrop-blur-sm rounded-lg px-4 py-2 border border-white/10">
-                  <div className="text-2xl font-bold text-purple-400">
-                    {"<1ms"}
-                  </div>
-                  <div className="text-xs text-gray-400">Latency</div>
-                </div>
-                <div className="text-center bg-black/50 backdrop-blur-sm rounded-lg px-4 py-2 border border-white/10">
-                  <div className="text-2xl font-bold text-pink-400">24/7</div>
-                  <div className="text-xs text-gray-400">Active</div>
-                </div>
+                {stats.map((stat) => (
+                  <Card
+                    key={stat.label}
+                    className="gap-0 border-white/10 bg-black/50 px-4 py-2 text-center shadow-none backdrop-blur-sm"
+                  >
+                    <div className={`text-2xl font-bold ${stat.className}`}>
+                      {stat.value}
+                    </div>
+                    <div className="text-xs text-gray-400">{stat.label}</div>
+                  </Card>
+                ))}
               </div>
             </div>
           </div>
