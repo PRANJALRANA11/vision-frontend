@@ -30,3 +30,25 @@ npm run lint
 npm run typecheck
 npm run build
 ```
+
+## Visual Regression Testing
+
+Playwright screenshot tests cover the landing page and dashboard at desktop and mobile viewport sizes.
+
+Install browsers once after installing dependencies:
+
+```bash
+npx playwright install chromium
+```
+
+Run visual regression tests:
+
+```bash
+npm run test:visual
+```
+
+Update committed baselines after intentional UI changes:
+
+```bash
+npm run test:visual:update
+```
