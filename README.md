@@ -17,6 +17,8 @@ Open [http://localhost:3000](http://localhost:3000) to view the app.
 
 Global CSS, Tailwind imports, theme tokens, and base styles live in `app/globals.css`. Component styles are primarily Tailwind utility classes in the relevant React components.
 
+The Tailwind migration scope and review checklist are documented in [`docs/tailwind-migration-strategy.md`](docs/tailwind-migration-strategy.md).
+
 Before opening a pull request for CSS changes, run:
 
 ```bash
