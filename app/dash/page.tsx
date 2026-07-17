@@ -8,6 +8,35 @@ type StreamMessage = {
   time: string;
 };
 
+const TARGET_SYSTEMS = [
+  {
+    id: "tasks",
+    label: "Tasks",
+    description: "Action items and follow-ups",
+  },
+  {
+    id: "notes",
+    label: "Notes",
+    description: "Captured observations and context",
+  },
+  {
+    id: "calendar",
+    label: "Calendar",
+    description: "Events and scheduled reminders",
+  },
+  {
+    id: "contacts",
+    label: "Contacts",
+    description: "People and organizations",
+  },
+] as const;
+
+type TargetSystemId = (typeof TARGET_SYSTEMS)[number]["id"];
+
+const DEFAULT_TARGET_SYSTEM_ID: TargetSystemId = "tasks";
+const STREAM_WS_URL =
+  process.env.NEXT_PUBLIC_STREAM_WS_URL ?? "ws://localhost:8000/ws/stream";
+
 type StreamEvent =
   | {
       type: "frame";
@@ -21,11 +50,16 @@ type StreamEvent =
 export default function StreamWithTranscripts() {
   const [messages, setMessages] = useState<StreamMessage[]>([]);
   const [frameSrc, setFrameSrc] = useState<string | null>(null);
+  const [selectedTargetSystem, setSelectedTargetSystem] =
+    useState<TargetSystemId>(DEFAULT_TARGET_SYSTEM_ID);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const ws = useRef<WebSocket | null>(null);
+  const selectedTargetSystemDetails =
+    TARGET_SYSTEMS.find((system) => system.id === selectedTargetSystem) ??
+    TARGET_SYSTEMS[0];
 
   useEffect(() => {
-    ws.current = new WebSocket("ws://localhost:8000/ws/stream");
+    ws.current = new WebSocket(buildStreamWebSocketUrl(selectedTargetSystem));
 
     ws.current.onmessage = (event) => {
       try {
@@ -54,7 +88,7 @@ export default function StreamWithTranscripts() {
     return () => {
       ws.current?.close();
     };
-  }, []);
+  }, [selectedTargetSystem]);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -83,9 +117,39 @@ export default function StreamWithTranscripts() {
 
         {/* Transcript Panel */}
         <div className="bg-white rounded-2xl shadow-md p-4 flex flex-col h-[800px]">
-          <h2 className="text-xl font-semibold mb-4 border-b pb-2">
-            Live Transcript
-          </h2>
+          <div className="mb-4 border-b pb-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <h2 className="text-xl font-semibold">Live Transcript</h2>
+                <p className="mt-1 text-sm text-gray-500">
+                  Adding to {selectedTargetSystemDetails.label}
+                </p>
+              </div>
+
+              <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">
+                Target System
+                <select
+                  aria-label="Target system for adding to actions"
+                  className="h-10 rounded-md border border-gray-300 bg-white px-3 text-sm text-gray-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                  value={selectedTargetSystem}
+                  onChange={(event) =>
+                    setSelectedTargetSystem(
+                      event.target.value as TargetSystemId,
+                    )
+                  }
+                >
+                  {TARGET_SYSTEMS.map((system) => (
+                    <option key={system.id} value={system.id}>
+                      {system.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <p className="mt-3 rounded-md bg-gray-50 px-3 py-2 text-xs text-gray-600">
+              {selectedTargetSystemDetails.description}
+            </p>
+          </div>
           <div
             className="flex-1 overflow-y-auto pr-2 space-y-4"
             ref={scrollRef}
@@ -128,6 +192,24 @@ export default function StreamWithTranscripts() {
       </div>
     </div>
   );
+}
+
+function buildStreamWebSocketUrl(targetSystem: TargetSystemId) {
+  const baseUrl =
+    typeof window === "undefined" ? "http://localhost" : window.location.href;
+  const streamUrl = new URL(STREAM_WS_URL, baseUrl);
+
+  if (streamUrl.protocol === "http:") {
+    streamUrl.protocol = "ws:";
+  }
+
+  if (streamUrl.protocol === "https:") {
+    streamUrl.protocol = "wss:";
+  }
+
+  streamUrl.searchParams.set("target_system", targetSystem);
+
+  return streamUrl.toString();
 }
 
 function Avatar({
