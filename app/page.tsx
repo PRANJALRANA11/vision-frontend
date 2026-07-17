@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Zap, Eye, Brain } from "lucide-react";
+import { ArrowRight, Zap, Eye, Brain, Sparkles } from "lucide-react";
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-black text-white overflow-hidden">
+    <div className="relative min-h-screen bg-black text-white overflow-hidden">
       {/* Animated background */}
       <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-blue-900/20 to-cyan-900/20"></div>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(120,119,198,0.1),transparent_50%)]"></div>
@@ -134,6 +134,41 @@ export default function LandingPage() {
                   <div className="text-xs text-gray-400">Active</div>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* New To Section */}
+      <section className="new-to-section relative z-10 px-6 pb-24">
+        <div className="new-to-shell max-w-7xl mx-auto">
+          <div className="new-to-copy">
+            <div className="new-to-eyebrow">
+              <Sparkles className="w-4 h-4" />
+              <span>New to Vision AI?</span>
+            </div>
+            <h2>Start with what your wearable can understand today.</h2>
+            <p>
+              Explore the core vision, response, and awareness features before
+              connecting a live stream or transcript workflow.
+            </p>
+          </div>
+
+          <div className="new-to-steps" aria-label="Getting started steps">
+            <div className="new-to-step">
+              <span>01</span>
+              <strong>Scan your space</strong>
+              <p>Identify nearby objects, people, and movement in real time.</p>
+            </div>
+            <div className="new-to-step">
+              <span>02</span>
+              <strong>Ask naturally</strong>
+              <p>Use conversation to understand what the system is seeing.</p>
+            </div>
+            <div className="new-to-step">
+              <span>03</span>
+              <strong>Act faster</strong>
+              <p>Turn visual context into immediate, low-latency guidance.</p>
             </div>
           </div>
         </div>

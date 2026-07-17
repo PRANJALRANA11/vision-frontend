@@ -121,3 +121,122 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer components {
+  .new-to-section {
+    margin-top: clamp(2rem, 7vw, 5rem);
+  }
+
+  .new-to-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 1rem;
+    background:
+      linear-gradient(135deg, rgb(8 145 178 / 18%), transparent 36%),
+      linear-gradient(315deg, rgb(236 72 153 / 16%), transparent 34%),
+      rgb(255 255 255 / 5%);
+    box-shadow: 0 24px 80px rgb(0 0 0 / 35%);
+    backdrop-filter: blur(20px);
+  }
+
+  .new-to-copy {
+    max-width: 36rem;
+  }
+
+  .new-to-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    color: rgb(103 232 249);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .new-to-copy h2 {
+    color: white;
+    font-size: clamp(2rem, 4vw, 3.75rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  .new-to-copy p {
+    margin-top: 1rem;
+    color: rgb(209 213 219);
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    line-height: 1.7;
+  }
+
+  .new-to-steps {
+    display: grid;
+    gap: 0.875rem;
+  }
+
+  .new-to-step {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    padding: 1rem;
+    border: 1px solid rgb(255 255 255 / 10%);
+    border-radius: 0.75rem;
+    background: rgb(0 0 0 / 24%);
+  }
+
+  .new-to-step span {
+    grid-row: span 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    background: rgb(103 232 249 / 14%);
+    color: rgb(103 232 249);
+    font-size: 0.875rem;
+    font-weight: 800;
+  }
+
+  .new-to-step strong {
+    color: white;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .new-to-step p {
+    color: rgb(156 163 175);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 900px) {
+    .new-to-shell {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .new-to-section {
+      padding-bottom: 4rem;
+    }
+
+    .new-to-shell {
+      padding: 1.25rem;
+      border-radius: 0.875rem;
+    }
+
+    .new-to-step {
+      grid-template-columns: 1fr;
+    }
+
+    .new-to-step span {
+      grid-row: auto;
+    }
+  }
+}
