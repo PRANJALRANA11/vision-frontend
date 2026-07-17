@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Zap, Eye, Brain } from "lucide-react";
 
@@ -20,6 +21,12 @@ export default function LandingPage() {
               Vision AI
             </h1>
           </div>
+          <Link
+            href="/requirements/adding-to"
+            className="rounded-md border border-white/15 px-4 py-2 text-sm font-medium text-gray-200 transition hover:border-cyan-300/60 hover:text-white"
+          >
+            Requirements
+          </Link>
         </div>
       </header>
 
